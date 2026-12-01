@@ -16,8 +16,10 @@
     "version": 1,
     "digest": "sha256:4ae66695df789e8da122db9fa8a750fe41a8b2228734169d8d80f6bdba7ae30e"
   },
-  "evidence_profile_digest": "sha256:00c0af767a8d6c844f21c453f8102795750415d44f0b8fb611ea86e61bedb98b",
-  "application_markers": [],
+  "evidence_profile_digest": "sha256:60bbcdd1a7a2470a102027f8ffe7c60155bf6bdeea1254f098fef1e92065f6b1",
+  "application_markers": [
+    "docs/rehearsal.md"
+  ],
   "app_acceptance": false,
   "inventory_admission": false,
   "runtime_activation": false
