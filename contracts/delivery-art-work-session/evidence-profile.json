@@ -3,7 +3,7 @@
   "profile_id": "owner-source-controls",
   "owner_repo": "delivery-source-rehearsal",
   "application_verification": {
-    "mode": "unconfigured",
+    "mode": "automated",
     "manual_checks": []
   },
   "commands": [
@@ -36,6 +36,21 @@
       "conformance_binding": "none",
       "timeout_seconds": 120,
       "scope": "source-controls"
+    },
+    {
+      "id": "verify-rehearsal-document-lookup",
+      "kind": "tests",
+      "scope": "application",
+      "name": "Verify the reviewed document and rejection of an unknown document",
+      "executable": "python3",
+      "args": [
+        "-c",
+        "import subprocess, sys\nhead = sys.argv[1]\ndef read(name):\n    return subprocess.run(['git', 'show', f'{head}:{name}'], capture_output=True, text=True, check=False)\naccepted = read('docs/rehearsal.md')\nif accepted.returncode != 0 or not accepted.stdout.startswith('# Delivery source rehearsal\\n'):\n    raise SystemExit('The approved source revision did not return the reviewed rehearsal document.')\nif read('docs/unknown-rehearsal.md').returncode == 0:\n    raise SystemExit('The approved source revision returned the deliberately missing rehearsal document.')\nprint('The reviewed document is readable and the unrecognized document was refused at the exact Git head.')",
+        "{{head_commit}}"
+      ],
+      "fidelity": "real-git",
+      "conformance_binding": "matching-fidelity",
+      "timeout_seconds": 30
     }
   ]
 }
