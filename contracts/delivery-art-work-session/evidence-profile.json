@@ -3,8 +3,14 @@
   "profile_id": "owner-source-controls",
   "owner_repo": "delivery-source-rehearsal",
   "application_verification": {
-    "mode": "automated",
-    "manual_checks": []
+    "mode": "mixed",
+    "manual_checks": [
+      {
+        "id": "review-rehearsal-documentation",
+        "action": "Open docs/rehearsal.md in the reviewed revision.",
+        "expected_result": "The page explains how the sandbox records a reviewed source change."
+      }
+    ]
   },
   "commands": [
     {
