@@ -16,7 +16,7 @@
     "version": 1,
     "digest": "sha256:4ae66695df789e8da122db9fa8a750fe41a8b2228734169d8d80f6bdba7ae30e"
   },
-  "evidence_profile_digest": "sha256:60bbcdd1a7a2470a102027f8ffe7c60155bf6bdeea1254f098fef1e92065f6b1",
+  "evidence_profile_digest": "sha256:6f65b9e68d44bda96316554b7d9b9aeab8d9f2eb3b09a8b85d2d57c5a8c947be",
   "application_markers": [
     "docs/rehearsal.md"
   ],
